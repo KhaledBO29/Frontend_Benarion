@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* BENARION — Royal Purple Streetwear Theme */
+  --background: oklch(0.05 0.01 290);          /* near-black with purple tint */
+  --foreground: oklch(0.97 0.005 90);           /* warm cream */
+  --card: oklch(0.09 0.015 290);               /* deep purple-black */
+  --card-foreground: oklch(0.97 0.005 90);
+  --popover: oklch(0.09 0.015 290);
+  --popover-foreground: oklch(0.97 0.005 90);
+  --primary: oklch(0.97 0.005 90);             /* cream primary */
+  --primary-foreground: oklch(0.05 0.01 290);
+  --secondary: oklch(0.14 0.02 290);           /* muted purple */
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.14 0.02 290);
+  --muted-foreground: oklch(0.55 0.01 290);    /* mid purple-gray */
+  --accent: oklch(0.45 0.2 290);              /* royal purple accent */
+  --accent-foreground: oklch(0.97 0.005 90);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.22 0.03 290);             /* purple-tinted border */
+  --input: oklch(0.14 0.02 290);
+  --ring: oklch(0.55 0.22 290);
+  --radius: 0rem;
+  --sidebar: oklch(0.05 0.01 290);
+  --sidebar-foreground: oklch(0.97 0.005 90);
+  --sidebar-primary: oklch(0.97 0.005 90);
+  --sidebar-primary-foreground: oklch(0.05 0.01 290);
+  --sidebar-accent: oklch(0.14 0.02 290);
+  --sidebar-accent-foreground: oklch(0.97 0.005 90);
+  --sidebar-border: oklch(0.22 0.03 290);
+  --sidebar-ring: oklch(0.55 0.22 290);
+
+  /* Brand tokens */
+  --purple: oklch(0.42 0.22 290);             /* deep royal purple */
+  --purple-light: oklch(0.6 0.2 290);         /* lighter purple */
+  --silver: oklch(0.8 0.005 90);             /* metallic silver */
+  --cream: oklch(0.97 0.005 90);             /* warm cream */
+  --void: oklch(0.05 0.01 290);             /* near-black */
+  --star: oklch(0.55 0.22 290);            /* purple star accent */
+}
+
+@theme inline {
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono-brand);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-purple: var(--purple);
+  --color-purple-light: var(--purple-light);
+  --color-silver: var(--silver);
+  --color-cream: var(--cream);
+  --color-void: var(--void);
+  --color-star: var(--star);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: oklch(0.05 0.01 290); }
+::-webkit-scrollbar-thumb { background: oklch(0.22 0.03 290); }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.42 0.22 290); }
+
+/* Custom cursor - only hide on desktop with mouse */
+@media (hover: hover) and (pointer: fine) {
+  * { cursor: none !important; }
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 18s linear infinite;
+}
+
+/* Fade in */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.6s ease forwards;
+}
+
+/* Shimmer on silver text */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, oklch(0.8 0.005 90) 25%, oklch(1 0 90) 50%, oklch(0.8 0.005 90) 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
